@@ -1,3 +1,13 @@
+# it is labeled like a double
+
+    Code
+      str(number(1))
+    Output
+      dbl [1:1] 1.000
+       @ digits      : int 3
+       @ scientific  : logi FALSE
+       @ leading_zero: logi TRUE
+
 # the displayed number of digits after the decimal is fixed to user input
 
     Code
