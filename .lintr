@@ -1,11 +1,18 @@
 linters: linters_with_defaults(
     line_length_linter(100),
+    object_name_linter(
+      styles = c("snake_case", "symbols"),
+      regexes = "^(autoplot[.]pairwise|scale_type[.]supernova_number)$"
+    ),
     commented_code_linter = NULL,
     object_usage_linter = NULL,
     T_and_F_symbol_linter = NULL
   )
 exclusions: list(
     "DESCRIPTION",
-    "NAMESPACE"
+    "NAMESPACE",
+    "tests/testthat/test-listwise_delete.R" = list(pipe_consistency_linter = 34:35),
+    "tests/testthat/test-supernova.lmerMod.R" = list(pipe_consistency_linter = c(71:72, 80:82)),
+    "tests/testthat/test-supernova.r" = list(pipe_consistency_linter = c(193:194, 202:204))
   )
 encoding: "UTF-8"

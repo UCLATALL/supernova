@@ -165,7 +165,7 @@ resolve_type <- function(type) {
     return(2)
   }
   if (clean_type %in% c("3", "iii", "orthogonal")) {
-    return(3)
+    3
   }
 }
 

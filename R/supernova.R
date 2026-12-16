@@ -59,7 +59,7 @@ supernova.lm <- function(fit, type = 3, verbose = TRUE) {
   class(rl) <- "supernova"
   attr(rl, "type") <- strrep("I", type)
   attr(rl, "verbose") <- verbose
-  return(rl)
+  rl
 }
 
 #' A template for a row in an ANOVA table.
@@ -213,8 +213,8 @@ build_type3_table_qr <- function(fit) {
   col_assign <- get_assign(fit)
   qr_r <- fit$qr$qr[seq_len(rank), , drop = FALSE]
   qr_r[row(qr_r) > col(qr_r)] <- 0
-  Rinv <- backsolve(qr_r, diag(rank))
-  XtXinv <- tcrossprod(Rinv)
+  r_inv <- backsolve(qr_r, diag(rank))
+  xtx_inv <- tcrossprod(r_inv)
 
   p_ss <- numeric(n_terms)
   p_df <- integer(n_terms)
@@ -222,10 +222,10 @@ build_type3_table_qr <- function(fit) {
     idx <- which(col_assign == i)
     p_df[i] <- length(idx)
     if (length(idx) == 1L) {
-      p_ss[i] <- beta[idx]^2 / XtXinv[idx, idx]
+      p_ss[i] <- beta[idx]^2 / xtx_inv[idx, idx]
     } else {
-      C_jj <- XtXinv[idx, idx, drop = FALSE]
-      p_ss[i] <- as.numeric(crossprod(beta[idx], solve(C_jj, beta[idx])))
+      c_jj <- xtx_inv[idx, idx, drop = FALSE]
+      p_ss[i] <- as.numeric(crossprod(beta[idx], solve(c_jj, beta[idx])))
     }
   }
 
@@ -256,7 +256,7 @@ build_type3_table_qr <- function(fit) {
     make_anova_df(
       term = c("Model", term_labels, "Error", "Total"),
       description = c("(error reduced)", rep(NA_character_, n_terms),
-        "(from model)", "(empty model)"),
+                      "(from model)", "(empty model)"),
       ss = c(ss_model, p_ss, ss_error, ss_total),
       df = c(df_model, p_df, df_error, df_total),
       ms = c(full_ms, p_ms, ms_error, ss_total / df_total),
@@ -321,7 +321,7 @@ build_anova_table <- function(models, fit, fit_null) {
     make_anova_df(
       term = c("Model", partial_names, "Error", "Total"),
       description = c("(error reduced)", rep(NA_character_, n_partials),
-        "(from model)", "(empty model)"),
+                      "(from model)", "(empty model)"),
       ss = c(full_ss, p_ss, ss_error, ss_total),
       df = c(full_df, p_df, df_error, df_total),
       ms = c(full_ms, p_ms, ms_error, ss_total / df_total),
@@ -531,7 +531,7 @@ supernova.lmerMod <- function(fit, type = 3, verbose = FALSE) {
   class(rl) <- "supernova"
   attr(rl, "type") <- strrep("I", type)
   attr(rl, "verbose") <- verbose
-  return(rl)
+  rl
 }
 
 

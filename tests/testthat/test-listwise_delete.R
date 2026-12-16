@@ -46,5 +46,5 @@ test_that("it works when the call is long and breaks multiple lines when using d
     formula = mpg_but_with_a_very_long_name ~ hp_but_with_a_very_long_name,
     data = mtcars_long_vars
   )
-  expect_warning(listwise_delete(long_model) %>% suppressMessages(), NA)
+  expect_warning(listwise_delete(long_model) |> suppressMessages(), NA)
 })
