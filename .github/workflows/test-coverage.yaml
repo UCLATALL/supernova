@@ -28,5 +28,14 @@ jobs:
           needs: coverage
 
       - name: Test coverage
-        run: covr::codecov(quiet = FALSE)
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        run: |
+          coverage <- covr::package_coverage(quiet = FALSE)
+          print(coverage)
+          if (nzchar(Sys.getenv("CODECOV_TOKEN"))) {
+            covr::codecov(coverage = coverage)
+          } else {
+            message("Skipping Codecov upload because CODECOV_TOKEN is unset.")
+          }
         shell: Rscript {0}
