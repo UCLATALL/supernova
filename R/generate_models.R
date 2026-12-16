@@ -425,7 +425,7 @@ formula_string <- function(obj, part, term) {
     replacer <- function(str) strrep(" ", nchar(str))
     vars_removed <- stringr::str_replace_all(deparse(model_full), rem_pat, replacer)
     # trim dangling spaces and plus signs from end
-    return(stringr::str_remove(vars_removed, "[ \\+]*$"))
+    stringr::str_remove(vars_removed, "[ \\+]*$")
   }
 }
 

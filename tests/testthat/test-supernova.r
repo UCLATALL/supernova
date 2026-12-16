@@ -160,15 +160,15 @@ test_that("supernova object has table, fit, and models", {
   fit <- lm(mpg ~ NULL, mtcars)
   obj <- supernova(fit, type = 3)
 
-  obj %>%
+  obj |>
     expect_s3_class("supernova")
 
-  obj$fit %>%
-    expect_s3_class("lm") %>%
+  obj$fit |>
+    expect_s3_class("lm") |>
     expect_identical(fit)
 
-  obj$models %>%
-    expect_s3_class("comparison_models") %>%
+  obj$models |>
+    expect_s3_class("comparison_models") |>
     expect_identical(suppressWarnings(generate_models(fit, 3)))
 })
 
@@ -351,7 +351,7 @@ test_that("non-verbose tables do not have a description column", {
 test_that("perfectly fit models print 1.000 for PRE and p", {
   model <- lm(c(1:10) ~ c(11:20))
   # f statistic can be unreliable to reproduce
-  supernova(model) %>%
-    print() %>%
+  supernova(model) |>
+    print() |>
     expect_output("1.0000 .0000\n")
 })

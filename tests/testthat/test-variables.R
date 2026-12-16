@@ -116,7 +116,7 @@ test_that("variables are extracted from complex between models with interactions
 test_that("variables are extracted from simple nested models", {
   model <- fit_lmer(
     value ~ instructions + (1 | group),
-    test_jmr_ex11.1
+    test_jmr_ex11_1
   )
 
   expect_identical(
@@ -135,7 +135,7 @@ test_that("variables are extracted from simple nested models", {
 test_that("variables are extracted from simple crossed models", {
   model <- fit_lmer(
     puzzles_completed ~ condition + (1 | subject),
-    test_jmr_ex11.9
+    test_jmr_ex11_9
   )
 
   expect_identical(
@@ -154,7 +154,7 @@ test_that("variables are extracted from simple crossed models", {
 test_that("variables are extracted from simple crossed models with interactions", {
   model <- fit_lmer(
     recall ~ type * time + (1 | subject),
-    test_jmr_ex11.17
+    test_jmr_ex11_17
   )
 
   expect_identical(
@@ -173,7 +173,7 @@ test_that("variables are extracted from simple crossed models with interactions"
 test_that("variables are extracted from models with multiple crossed variables", {
   model <- fit_lmer(
     recall ~ time * type + (1 | subject) + (1 | time:subject) + (1 | type:subject),
-    data = test_jmr_ex11.17
+    data = test_jmr_ex11_17
   )
   expect_identical(
     variables(model),
@@ -191,7 +191,7 @@ test_that("variables are extracted from models with multiple crossed variables",
 test_that("variables are extracted from mixed models with interactions", {
   model <- fit_lmer(
     rating ~ sex * yearsmarried * children + (1 | couple),
-    test_jmr_ex11.22
+    test_jmr_ex11_22
   )
   expect_identical(
     variables(model),
