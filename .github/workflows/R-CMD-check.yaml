@@ -6,7 +6,7 @@ on:
       - hotfix/*
   pull_request:
     branches:
-      - develop
+      - main
       - release/*
       - hotfix/*
   workflow_dispatch:
@@ -49,7 +49,7 @@ jobs:
       # https://github.com/r-lib/actions/tree/v2/setup-r-dependencies
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck, lme4?source, UCLATALL/JMRData
+          extra-packages: any::rcmdcheck, lme4?source
           needs: check
 
       # https://github.com/r-lib/actions/tree/v2/check-r-package

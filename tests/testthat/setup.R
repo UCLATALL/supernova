@@ -1,43 +1,43 @@
-# Setup code for tests
-# This file is sourced by testthat before running the test files. Make sure
-# to register teardown code with tools like withr::defer(..., teardown_env())
+# Test data -----------------------------------------------------------------
+# Long-form fixtures adapted from Adam Blake's JMRData 0.1.0 (GPL-3),
+# https://github.com/UCLATALL/JMRData/tree/0b78ebe9cd94269c8aa1bee290f9843b1faa5cd3
+# Exhibit numbers refer to Judd, McClelland & Ryan (2017), chapter 11.
+# Keep observation order and factor levels stable across test environments.
 
+test_jmr_ex11.1 <- data.frame(
+  group = factor(1:6),
+  instructions = factor(rep(c("competition", "none"), each = 3)),
+  id = factor(rep(c("score1", "score2", "score3"), each = 6)),
+  value = as.integer(c(8, 6, 7, 6, 7, 5, 9, 7, 8, 6, 6, 5, 7, 6, 8, 5, 7, 4))
+)
 
-# Test Data -----------------------------------------------------------------
+test_jmr_ex11.9 <- data.frame(
+  subject = factor(1:8),
+  condition = factor(rep(c("absent", "present"), each = 8)),
+  puzzles_completed = as.integer(c(7, 5, 6, 7, 8, 7, 5, 6, 8, 5, 6, 9, 8, 7, 6, 8))
+)
 
-if (!rlang::is_installed("JMRData")) {
-  remotes::install_github("UCLATALL/JMRData")
-}
+test_jmr_ex11.17 <- data.frame(
+  subject = factor(1:5),
+  type = factor(rep(c("abstract", "concrete"), each = 5)),
+  time = factor(rep(1:3, each = 10)),
+  recall = as.integer(c(
+    10, 8, 12, 15, 12, 13, 12, 13, 17, 13,
+    12, 9, 14, 16, 15, 14, 12, 14, 17, 16,
+    16, 11, 16, 19, 16, 17, 13, 16, 20, 17
+  ))
+)
 
-# The test data frames are all named using the format `test_jmr_{exhibit_number}`, where the exhibit
-# number corresponds to the exhibit number in the textbook and JMRData package. The data in the
-# textbook is formatted in a readable, wide format, so before using it in the tests, it is reshaped
-# to a long format.
-
-# simple nested designs
-test_jmr_ex11.1 <- JMRData::ex11.1 %>%
-  tidyr::gather(id, value, dplyr::starts_with("score")) %>%
-  dplyr::mutate(dplyr::across(c(group, instructions, id), as.factor)) %>%
-  data.frame()
-
-# crossed designs
-test_jmr_ex11.9 <- JMRData::ex11.9 %>%
-  tidyr::gather(condition, puzzles_completed, -subject) %>%
-  dplyr::mutate(dplyr::across(c(subject, condition), as.factor)) %>%
-  data.frame()
-
-test_jmr_ex11.17 <- JMRData::ex11.17 %>%
-  rlang::set_names(tolower(names(JMRData::ex11.17))) %>%
-  tidyr::gather(condition, recall, -subject) %>%
-  tidyr::separate(condition, c("type", "time"), -1) %>%
-  dplyr::mutate(dplyr::across(c(subject, type, time), as.factor)) %>%
-  data.frame()
-
-# mixed designs
-test_jmr_ex11.22 <- JMRData::ex11.22 %>%
-  tidyr::gather(sex, rating, Male, Female) %>%
-  dplyr::mutate(dplyr::across(c(couple, children, sex, yearsmarried), as.factor)) %>%
-  data.frame()
+test_jmr_ex11.22 <- data.frame(
+  couple = factor(1:16),
+  children = factor(rep(c("no", "yes"), each = 8)),
+  yearsmarried = factor(rep(c(15, 30), each = 4)),
+  sex = factor(rep(c("Male", "Female"), each = 16)),
+  rating = as.integer(c(
+    5, 7, 7, 4, 6, 6, 6, 8, 5, 4, 5, 6, 7, 8, 7, 8,
+    6, 6, 6, 5, 5, 5, 4, 6, 5, 5, 4, 5, 6, 7, 7, 7
+  ))
+)
 
 # Expected Results ----------------------------------------------------------
 
