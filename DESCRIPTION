@@ -2,7 +2,6 @@ Type: Package
 Package: supernova
 Title: Judd, McClelland, & Ryan Formatting for ANOVA Output
 Version: 3.0.2
-Date: 2026-02-27
 Authors@R: c(
     person("Adam", "Blake", , "adam@coursekata.org", role = c("cre", "aut"),
            comment = c(ORCID = "0000-0001-7881-8652")),
@@ -40,7 +39,6 @@ Suggests:
     magrittr,
     readr,
     reformulas,
-    remotes,
     testthat (>= 2.1.0),
     tidyr,
     vdiffr

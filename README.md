@@ -255,10 +255,6 @@ simple_crossed |>
 simple_crossed |>
   lmer(puzzles_completed ~ condition + (1 | subject), data = _) |>
   supernova()
-#> Warning: the 'findbars' function has moved to the reformulas package. Please update your imports, or ask an upstream package maintainter to do so.
-#> This warning is displayed once per session.
-#> Warning: the 'nobars' function has moved to the reformulas package. Please update your imports, or ask an upstream package maintainter to do so.
-#> This warning is displayed once per session.
 #>  Analysis of Variance Table (Type III SS)
 #>  Model: puzzles_completed ~ condition + (1 | subject)
 #> 
@@ -630,7 +626,7 @@ output <- pairwise(lm(mpg ~ factor(am) + disp, data = mtcars))
 plot(output)
 ```
 
-<img src="man/figures/README-unnamed-chunk-23-1.png" width="80%" />
+<img src="man/figures/README-unnamed-chunk-23-1.png" alt="Manual cars averaged 7.25 mpg more than automatic cars. The Tukey-adjusted 95% confidence interval spans 4.88 to 9.61 mpg, entirely above zero." width="80%" />
 
 This would produce an identical plot:
 

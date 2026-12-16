@@ -8,11 +8,7 @@ test_that("it can be type-checked", {
 })
 
 test_that("it is labeled like a double", {
-  skip_if(
-    getRversion() < "4.7",
-    "R >= 4.7 drops the leading space in `str()` output for numbers"
-  )
-  expect_snapshot(str(number(1)))
+  expect_output(str(number(1)), "^\\s*dbl\\b")
 })
 
 test_that("the displayed number of digits after the decimal is fixed to user input", {

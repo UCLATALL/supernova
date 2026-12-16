@@ -1,28 +1,24 @@
 ## Release summary
 
-Patch release for a performance improvement:
+This patch addresses the CRAN check failures in supernova 3.0.2.
+The test for `str(number(1))` now checks the `dbl` label with or without
+leading whitespace. It runs on CRAN across supported R versions.
 
-- Compute Type III SS from QR decomposition instead of refitting reduced models
+Mixed-model tests now use four local data frames verified against the
+original JMRData examples. This removes the GitHub installation during
+checks and addresses the NOTE about files left in the check directory.
 
-## Test environments
+There are no changes to statistical calculations or exported functions.
 
-- Local install on macOS Sequoia 15.6.1 (ARM); R 4.5.1
-- GitHub Actions
-  - macOS: latest; R: release
-  - Microsoft Windows Server: latest; R: release
-  - Ubuntu: latest; R: devel, release
-- devtools::check_win_devel()
+## Local checks
 
-## R CMD check results
+- macOS 27.2.1 (arm64), R 4.5.1 with vctrs 0.7.3 and 0.7.4
+- macOS 27.2.1 (arm64), R 4.6.1 with vctrs 0.7.4
 
-0 errors | 0 warnings | 0 notes
+The full test suite passed on all three configurations.
 
 ## Reverse dependencies
 
-Dependencies were identified with `devtools::revdep()` and tested with `revdepcheck::revdep_check(num_workers = 4)`. No problems were found.
-
-Packages:
-
-- coursekata
-- eda4treeR
-- gvcR
+Local R CMD checks against the updated package passed for coursekata
+0.21.0, eda4treeR 1.1.0, and gvcR 0.4.0. These checks excluded manuals
+and vignettes.
