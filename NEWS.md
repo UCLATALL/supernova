@@ -1,4 +1,4 @@
-# supernova (development version)
+# supernova 3.0.3
 
 - The `number()` test now checks the `dbl` label regardless of the leading
   space printed by different versions of R and `vctrs` (#36, #37).
